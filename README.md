@@ -1,59 +1,80 @@
-# SpaRestDemo
+# Arquitectura SPA Desacoplada: Angular + API REST con JWT
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.13.
+Proyecto demostrativo que muestra cómo construir una arquitectura SPA desacoplada: un frontend en **Angular 21** que consume una **API REST en Express + TypeScript**, con **autenticación JWT** y una arquitectura de código organizada por capas.
 
-## Development server
+---
 
-To start a local development server, run:
+## Estructura del proyecto
 
-```bash
-ng serve
+```
+spa-rest-demo/
+├── src/                        → Frontend Angular
+│   └── app/
+│       ├── models/             → Interfaces TypeScript
+│       ├── repositories/       → Capa de consultas HTTP
+│       ├── services/           → Lógica de negocio y estado
+│       ├── interceptors/       → Interceptor JWT automático
+│       └── components/
+│           ├── products/       → Tabla CRUD + panel de detalle
+│           └── api-tester/     → Tester de API integrado
+└── api/                        → Backend Express + TypeScript
+    └── src/
+        ├── auth/auth.ts        → JWT: token genérico + middleware verifyToken
+        ├── data/mock.ts        → Datos simulados en memoria
+        ├── routes/             → Endpoints REST
+        └── server.ts           → Servidor Express
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## Cómo arrancar
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Necesitas **dos terminales** abiertas a la vez.
 
+### Terminal 1 — API Express
 ```bash
-ng generate component component-name
+cd api
+npm install
+npm run dev
+# → http://localhost:3000
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+### Terminal 2 — Angular
 ```bash
-ng generate --help
+npm install
+ng serve --open
+# → http://localhost:4200
 ```
 
-## Building
+O ejecuta directamente `start.bat` en Windows para abrir ambas terminales de golpe.
 
-To build the project run:
+---
 
-```bash
-ng build
-```
+## Endpoints disponibles
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+| Método   | Endpoint              | Auth | Descripción           |
+|----------|-----------------------|------|-----------------------|
+| GET      | /api/auth/token       | No   | Obtener JWT genérico  |
+| GET      | /api/products         | Sí   | Listar productos      |
+| GET      | /api/products/:id     | Sí   | Obtener producto      |
+| GET      | /api/products/stats   | Sí   | Estadísticas          |
+| POST     | /api/products         | Sí   | Crear producto        |
+| PUT      | /api/products/:id     | Sí   | Actualizar producto   |
+| DELETE   | /api/products/:id     | Sí   | Eliminar producto     |
+| POST     | /api/products/reset   | Sí   | Restaurar datos mock  |
 
-## Running unit tests
+---
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Tecnologías
 
-```bash
-ng test
-```
+- **Angular 21** — Frontend SPA
+- **Bootstrap 5** — Estilos base
+- **Express 4 + TypeScript** — API REST
+- **jsonwebtoken** — Autenticación JWT
+- **Node.js 20**
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## Autor
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Máster en Desarrollo Full Stack + Arquitecturas Cloud — Tajamar Tech · 2025-2026
