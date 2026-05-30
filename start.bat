@@ -1,0 +1,6 @@
+@echo off
+echo Starting Express API...
+start "Express API" cmd /k "cd api && npm run dev"
+timeout /t 2 >nul
+echo Starting Angular dev server...
+start "Angular" cmd /k "ng serve --open"

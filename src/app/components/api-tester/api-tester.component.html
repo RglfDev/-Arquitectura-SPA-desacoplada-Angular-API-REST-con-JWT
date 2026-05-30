@@ -1,0 +1,99 @@
+<div class="tester-page">
+  <div class="page-header">
+    <h1 class="page-title">API Tester</h1>
+    <p class="page-subtitle">Send requests directly to the Express REST API — like a built-in Postman</p>
+  </div>
+
+  <div class="tester-layout">
+    <div class="panel panel-request">
+      <div class="panel-title">Request</div>
+
+      <div class="url-bar">
+        <select class="method-select" [class]="'method-' + method().toLowerCase()"
+                [value]="method()" (change)="method.set($any($event.target).value)">
+          <option *ngFor="let m of methods" [value]="m">{{ m }}</option>
+        </select>
+        <input class="endpoint-input" type="text"
+               [value]="endpoint()"
+               (input)="endpoint.set($any($event.target).value)"
+               placeholder="/products" />
+        <button class="send-btn" (click)="send()" [disabled]="sending()">
+          {{ sending() ? '...' : 'Send' }}
+        </button>
+      </div>
+
+      <div class="presets-label">Quick presets</div>
+      <div class="presets-grid">
+        <button *ngFor="let p of presets" class="preset-btn"
+                [class]="'preset-' + p.method.toLowerCase()"
+                (click)="applyPreset(p)">
+          <span class="preset-method">{{ p.method }}</span>
+          <span class="preset-label">{{ p.label }}</span>
+        </button>
+      </div>
+
+      <div class="body-section" *ngIf="method() === 'POST' || method() === 'PUT'">
+        <div class="body-label">Request Body (JSON)</div>
+        <textarea class="body-editor" rows="10"
+                  [value]="body()"
+                  (input)="body.set($any($event.target).value)"
+                  placeholder='{ "key": "value" }'
+                  spellcheck="false"></textarea>
+      </div>
+
+      <div class="base-url-info">
+        <span class="info-label">Base URL:</span>
+        <code>{{ baseUrl }}</code>
+      </div>
+    </div>
+
+    <div class="panel panel-response">
+      <div class="panel-header-row">
+        <div class="panel-title">Response</div>
+        <button class="clear-btn" *ngIf="logs().length > 0" (click)="clearLogs()">Clear history</button>
+      </div>
+
+      <div class="log-list" *ngIf="logs().length > 0">
+        <button *ngFor="let log of logs()" class="log-item"
+                [class.log-item--active]="selected()?.id === log.id"
+                (click)="selected.set(log)">
+          <span class="log-method" [class]="'preset-' + log.request.method.toLowerCase()">{{ log.request.method }}</span>
+          <span class="log-endpoint">{{ log.request.endpoint }}</span>
+          <span class="log-status" *ngIf="log.response" [class]="statusClass(log.response.status)">
+            {{ log.response.status }}
+          </span>
+          <span class="log-status status-err" *ngIf="log.error && !log.response">ERR</span>
+          <span class="log-ms" *ngIf="log.response">{{ log.response.duration }}ms</span>
+        </button>
+      </div>
+
+      <div class="response-detail" *ngIf="selected() as log">
+        <div class="response-meta" *ngIf="log.response">
+          <span class="meta-status" [class]="statusClass(log.response.status)">
+            {{ log.response.status }} {{ log.response.statusText }}
+          </span>
+          <span class="meta-time">{{ log.response.duration }} ms</span>
+          <span class="meta-ts">{{ log.response.timestamp | date:'HH:mm:ss' }}</span>
+        </div>
+
+        <div class="req-headers" *ngIf="log.request.headers">
+          <div class="rh-title">Request headers sent</div>
+          <div class="rh-row" *ngFor="let h of log.request.headers | keyvalue">
+            <span class="rh-key">{{ h.key }}:</span>
+            <span class="rh-val" [class.rh-auth]="h.key === 'Authorization'">{{ h.value }}</span>
+          </div>
+        </div>
+
+        <div class="error-banner" *ngIf="log.error">
+          ⚠️ {{ log.error }}
+        </div>
+        <pre class="response-body" *ngIf="log.response">{{ formatJson(log.response.body) }}</pre>
+      </div>
+
+      <div class="response-empty" *ngIf="logs().length === 0">
+        <div class="empty-icon">📡</div>
+        <div>Select a preset or type an endpoint and click <strong>Send</strong></div>
+      </div>
+    </div>
+  </div>
+</div>

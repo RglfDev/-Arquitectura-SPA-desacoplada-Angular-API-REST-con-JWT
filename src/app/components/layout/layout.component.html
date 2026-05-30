@@ -1,0 +1,51 @@
+<div class="shell">
+  <aside class="sidebar" [class.open]="menuOpen">
+    <div class="sidebar-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">SPA<span class="accent">+REST</span></span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a *ngFor="let item of navItems"
+         [routerLink]="item.path"
+         routerLinkActive="active"
+         class="nav-item"
+         (click)="menuOpen = false">
+        <span class="nav-icon">{{ item.icon }}</span>
+        <span class="nav-label">{{ item.label }}</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="api-badge">
+        <span class="dot"></span>
+        <span>API :3000</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <button class="menu-btn" (click)="menuOpen = !menuOpen">☰</button>
+      <div class="topbar-title">
+        <span>Angular SPA + REST Architecture</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
+
+<div class="notification-container">
+  <div *ngFor="let n of notifications.notifications()"
+       class="notification"
+       [class]="'notification--' + n.type"
+       (click)="dismiss(n.id)">
+    <span class="n-icon">
+      {{ n.type === 'success' ? '✓' : n.type === 'error' ? '✕' : n.type === 'warning' ? '⚠' : 'ℹ' }}
+    </span>
+    <span class="n-message">{{ n.message }}</span>
+  </div>
+</div>
